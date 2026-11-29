@@ -90,7 +90,7 @@ async function loadMarkets(){
  if(utilityPanel?.classList.contains('open')&&utilityTitle?.textContent==='WATCHLIST')renderWatchlist();
  const current=location.hash.replace('#','')||'dashboard';
  if(current==='gold')renderGold();
- else if(current==='silver')renderSilver();
+ else if(current==='silver')silverRefreshPrices();
  else if(current==='calculators')renderCalculators();
  else if(current==='dealer')renderDealer();
  else if(current==='markets')renderMarkets();
@@ -271,6 +271,7 @@ document.addEventListener('click',e=>{
  if(el){e.preventDefault();openClassic(el.dataset.classic||'',el.dataset.title||el.textContent.trim())}
 });
 
+var coins_data,rolls_data;
 function renderSilver(){
  const ag=prices.XAG, agFeed=feedState.XAG, agCh=Number(agFeed.ch||0);
  const coins=[
@@ -289,30 +290,31 @@ function renderSilver(){
   ['35% War Nickel Roll',40,0.05626],['Morgan / Peace Dollar Roll',20,0.77344],
   ['40% Eisenhower Dollar Roll',20,0.31610]
  ];
+ coins_data=coins; rolls_data=rolls;
  page.innerHTML=`<section class="hero" style="--hero:url('/bdp-mountain-bullion-banner-v328.png')"><h1>SILVER CENTER</h1><p>Live silver, constitutional values, rolls, bullion and dealer pricing in one compact workspace.</p></section>
  <div class="page">
   <div class="grid one">
    <section class="card intel-card" id="silverConstitutional"><div class="card-head">CONSTITUTIONAL SILVER</div><div class="card-body">
     <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
-    <div class="trend-overlay"><table><thead><tr><th>TYPE</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th><th>10% UNDER</th></tr></thead><tbody>${coins.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(5)}</td><td>${(c[1]*31.1034768).toFixed(3)} g</td><td>${fmt(c[1]*ag)}</td><td>${fmt(c[1]*ag*.90)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="trend-overlay"><table><thead><tr><th>TYPE</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th><th>10% UNDER</th></tr></thead><tbody id="silverCoinTable">${coins.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(5)}</td><td>${(c[1]*31.1034768).toFixed(3)} g</td><td class="melt-col">${fmt(c[1]*ag)}</td><td class="under-col">${fmt(c[1]*ag*.90)}</td></tr>`).join('')}</tbody></table></div>
    </div></section>
   </div>
   <div class="grid one" style="margin-top:12px">
    <section class="card intel-card" id="silverRolls"><div class="card-head">ROLL VALUES</div><div class="card-body">
     <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
-    <div class="trend-overlay"><table><thead><tr><th>ROLL</th><th>COINS</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th></tr></thead><tbody>${rolls.map(r=>{const ozt=r[1]*r[2];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${ozt.toFixed(4)}</td><td>${(ozt*31.1034768).toFixed(2)} g</td><td>${fmt(ozt*ag)}</td></tr>`}).join('')}</tbody></table></div>
+    <div class="trend-overlay"><table><thead><tr><th>ROLL</th><th>COINS</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th></tr></thead><tbody id="silverRollTable">${rolls.map(r=>{const ozt=r[1]*r[2];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${ozt.toFixed(4)}</td><td>${(ozt*31.1034768).toFixed(2)} g</td><td class="melt-col">${fmt(ozt*ag)}</td></tr>`}).join('')}</tbody></table></div>
    </div></section>
   </div>
   <div class="grid one" style="margin-top:12px">
-   <section class="card intel-card" id="silverDealCalc"><div class="card-head">QUICK SILVER DEAL CALCULATOR</div><div class="card-body">
+   <section class="card intel-card" id="bullionCalcCard"><div class="card-head">BULLION CALCULATOR</div><div class="card-body">
     <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
     <div class="trend-overlay">
+    <p class="module-copy" style="margin:0 0 10px">For .999 fine silver bars, rounds and bullion coins.</p>
     <div class="form-row">
      <div class="field"><label>SILVER WEIGHT</label><input id="sWeight" type="number" min="0" step="any" value="10" oninput="silverCalc()"></div>
      <div class="field"><label>WEIGHT UNIT</label><select id="sUnit" onchange="silverCalc()"><option value="ozt">Troy Ounces</option><option value="g">Grams</option></select></div>
     </div>
     <div class="form-row"><div class="field"><label>SILVER SPOT / TROY OZ</label><input id="sSpot" type="number" value="${ag.toFixed(2)}" oninput="silverCalc()"></div><div class="field"><label>SPOT / GRAM</label><input id="sGramSpot" type="text" value="${(ag/31.1034768).toFixed(4)}" readonly></div></div>
-    <div class="form-row"><div class="field"><label>PURITY / COIN TYPE</label><select id="sPurity" onchange="silverCalc()"><option value="100">100% — Fine silver (.999)</option><option value="90">90% — Constitutional (pre-1965)</option><option value="80">80% — Canadian silver</option><option value="40">40% — Kennedy half (1965-70)</option><option value="35">35% — War nickel (1942-45)</option><option value="custom">Custom — enter below</option></select></div><div class="field" id="sPurityWrap" style="display:none"><label>PURITY %</label><input id="sPurityCustom" type="number" min="0" max="100" step=".01" value="90" oninput="silverCalc()"></div></div>
     <div class="form-row"><div class="field"><label>BUY % UNDER</label><input id="sUnder" type="number" value="10" oninput="silverCalc()"></div><div class="field"><label>SELL % OVER</label><input id="sOver" type="number" value="10" oninput="silverCalc()"></div></div>
     <div class="silver-weight-conversion">
      <div><small>TROY OUNCES</small><strong id="sOztEquivalent">—</strong></div>
@@ -320,14 +322,89 @@ function renderSilver(){
      <div><small>PRICE / GRAM</small><strong id="sPerGram">—</strong></div>
     </div>
     <div class="calc-result"><div><small>MELT</small><strong id="sMelt">—</strong></div><div><small>BUY TARGET</small><strong id="sBuy" class="up">—</strong></div><div><small>SELL TARGET</small><strong id="sSell" style="color:var(--gold2)">—</strong></div></div>
-    <button class="gold-btn" onclick="silverCalc()">CALCULATE SILVER DEAL</button>
+    </div>
+   </div></section>
+  </div>
+  <div class="grid one" style="margin-top:12px">
+   <section class="card intel-card" id="usCoinCalcCard"><div class="card-head">US COIN CALCULATOR</div><div class="card-body">
+    <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
+    <div class="trend-overlay">
+    <p class="module-copy" style="margin:0 0 10px">Pick a US silver coin type, enter quantity, get melt and buy/sell targets.</p>
+    <div class="form-row">
+     <div class="field"><label>COIN TYPE</label><select id="usCoinType" onchange="usCoinCalc()">
+      <option value="0.07234">90% Dime — Barber / Mercury / Roosevelt</option>
+      <option value="0.18084">90% Quarter — Barber / Standing Liberty / Washington</option>
+      <option value="0.36169">90% Half Dollar — Barber / Walking Liberty / Franklin / 1964 Kennedy</option>
+      <option value="0.77344">90% Silver Dollar — Morgan / Peace</option>
+      <option value="0.14792">40% Half Dollar — Kennedy (1965-1970)</option>
+      <option value="0.31610">40% Eisenhower Dollar — collector issue</option>
+      <option value="0.05626">35% War Nickel — (1942-1945)</option>
+     </select></div>
+     <div class="field"><label>QUANTITY</label><input id="usCoinQty" type="number" min="0" step="1" value="10" oninput="usCoinCalc()"></div>
+    </div>
+    <div class="form-row"><div class="field"><label>SILVER SPOT / TROY OZ</label><input id="usCoinSpot" type="number" value="${ag.toFixed(2)}" oninput="usCoinCalc()"></div><div class="field"><label>BUY % UNDER</label><input id="usCoinUnder" type="number" value="10" oninput="usCoinCalc()"></div><div class="field"><label>SELL % OVER</label><input id="usCoinOver" type="number" value="10" oninput="usCoinCalc()"></div></div>
+    <div class="calc-result"><div><small>FINE SILVER</small><strong id="usOzt">—</strong></div><div><small>MELT</small><strong id="usMelt">—</strong></div><div><small>BUY TARGET</small><strong id="usBuy" class="up">—</strong></div><div><small>SELL TARGET</small><strong id="usSell" style="color:var(--gold2)">—</strong></div></div>
+    </div>
+   </div></section>
+  </div>
+  <div class="grid one" style="margin-top:12px">
+   <section class="card intel-card" id="foreignCoinCalcCard"><div class="card-head">FOREIGN COIN CALCULATOR</div><div class="card-body">
+    <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
+    <div class="trend-overlay">
+    <p class="module-copy" style="margin:0 0 10px">For foreign silver coins by purity. Pick a common type or enter custom purity.</p>
+    <div class="form-row">
+     <div class="field"><label>COIN TYPE</label><select id="fCoinType" onchange="fCoinCalc()">
+      <option value="0.80">80% — Canadian silver (pre-1967)</option>
+      <option value="0.50">50% — Canadian silver (1967-1968)</option>
+      <option value="0.72">72% — British silver (pre-1920)</option>
+      <option value="0.5024">50.24% — British silver (1920-1946)</option>
+      <option value="0.90">90% — Continental .900 fine</option>
+      <option value="0.835">83.5% — Scandinavian silver</option>
+      <option value="0.625">62.5% — Mexican silver</option>
+      <option value="custom">Custom — enter below</option>
+     </select></div>
+     <div class="field" id="fPurityWrap" style="display:none"><label>PURITY %</label><input id="fPurityCustom" type="number" min="0" max="100" step=".01" value="80" oninput="fCoinCalc()"></div>
+    </div>
+    <div class="form-row">
+     <div class="field"><label>FACE WEIGHT (OZT)</label><input id="fWeight" type="number" min="0" step="any" value="10" oninput="fCoinCalc()"></div>
+     <div class="field"><label>QUANTITY</label><input id="fQty" type="number" min="0" step="1" value="1" oninput="fCoinCalc()"></div>
+    </div>
+    <div class="form-row"><div class="field"><label>SILVER SPOT / TROY OZ</label><input id="fSpot" type="number" value="${ag.toFixed(2)}" oninput="fCoinCalc()"></div><div class="field"><label>BUY % UNDER</label><input id="fUnder" type="number" value="10" oninput="fCoinCalc()"></div><div class="field"><label>SELL % OVER</label><input id="fOver" type="number" value="10" oninput="fCoinCalc()"></div></div>
+    <div class="calc-result"><div><small>FINE SILVER</small><strong id="fOzt">—</strong></div><div><small>MELT</small><strong id="fMelt">—</strong></div><div><small>BUY TARGET</small><strong id="fBuy" class="up">—</strong></div><div><small>SELL TARGET</small><strong id="fSell" style="color:var(--gold2)">—</strong></div></div>
     </div>
    </div></section>
   </div>
  </div>`;
  silverCalc();
+ usCoinCalc();
+ fCoinCalc();
 }
-function constitutionalCalc(){
+function silverRefreshPrices(){
+ const ag=prices.XAG;
+ if(document.getElementById('silverCoinTable')){
+  document.querySelectorAll('#silverCoinTable tr').forEach((row,i)=>{
+   const cells=row.querySelectorAll('td');
+   if(cells.length>=5&&coins_data&&coins_data[i]){
+    cells[3].textContent=fmt(coins_data[i][1]*ag);
+    cells[4].textContent=fmt(coins_data[i][1]*ag*.90);
+   }
+  });
+ }
+ if(document.getElementById('silverRollTable')){
+  document.querySelectorAll('#silverRollTable tr').forEach((row,i)=>{
+   const cells=row.querySelectorAll('td');
+   if(cells.length>=5&&rolls_data&&rolls_data[i]){
+    const ozt=rolls_data[i][1]*rolls_data[i][2];
+    cells[4].textContent=fmt(ozt*ag);
+   }
+  });
+ }
+ const ss=document.getElementById('sSpot'); if(ss) ss.value=ag.toFixed(2);
+ const uss=document.getElementById('usCoinSpot'); if(uss) uss.value=ag.toFixed(2);
+ const fs=document.getElementById('fSpot'); if(fs) fs.value=ag.toFixed(2);
+ silverCalc(); usCoinCalc(); fCoinCalc();
+ }
+ function constitutionalCalc(){
  const perCoin=Math.max(0,Number(document.querySelector('#csType')?.value||0));
  const qty=Math.max(0,Number(document.querySelector('#csQty')?.value||0));
  const ozt=perCoin*qty,grams=ozt*31.1034768,melt=ozt*Number(prices.XAG||0);
@@ -340,33 +417,66 @@ function constitutionalCalc(){
  }
 }
 function silverCalc(){
- const rawWeight=Math.max(0,Number(document.querySelector('#sWeight')?.value||0));
- const unit=document.querySelector('#sUnit')?.value||'ozt';
- const spotv=Math.max(0,Number(document.querySelector('#sSpot')?.value||prices.XAG));
- const under=Math.min(100,Math.max(0,Number(document.querySelector('#sUnder')?.value||0)));
- const over=Number(document.querySelector('#sOver')?.value||0);
- const puritySel=document.querySelector('#sPurity')?.value||'100';
- let purity;
- if(puritySel==='custom'){
-  purity=Math.min(100,Math.max(0,Number(document.querySelector('#sPurityCustom')?.value||100)))/100;
-  document.querySelector('#sPurityWrap').style.display='';
- }else{
-  purity=Number(puritySel)/100;
-  document.querySelector('#sPurityWrap').style.display='none';
- }
+ const rawWeight=Math.max(0,Number(document.getElementById('sWeight')?.value||0));
+ const unit=document.getElementById('sUnit')?.value||'ozt';
+ const spotv=Math.max(0,Number(document.getElementById('sSpot')?.value||prices.XAG));
+ const under=Math.min(100,Math.max(0,Number(document.getElementById('sUnder')?.value||0)));
+ const over=Number(document.getElementById('sOver')?.value||0);
  const grams=unit==='g'?rawWeight:rawWeight*31.1034768;
  const oz=unit==='g'?rawWeight/31.1034768:rawWeight;
  const perGram=spotv/31.1034768;
- const melt=oz*spotv*purity;
- const meltEl=document.querySelector('#sMelt');
+ const melt=oz*spotv;
+ const meltEl=document.getElementById('sMelt');
  if(meltEl){
   meltEl.textContent=fmt(melt);
-  const buyEl=document.querySelector('#sBuy');if(buyEl)buyEl.textContent=fmt(melt*(1-under/100));
-  const sellEl=document.querySelector('#sSell');if(sellEl)sellEl.textContent=fmt(melt*(1+over/100));
-  const oztEl=document.querySelector('#sOztEquivalent');if(oztEl)oztEl.textContent=oz.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
-  const gramEl=document.querySelector('#sGramEquivalent');if(gramEl)gramEl.textContent=grams.toLocaleString(undefined,{maximumFractionDigits:4})+' g';
-  const perGramEl=document.querySelector('#sPerGram');if(perGramEl)perGramEl.textContent=fmt(perGram*purity);
-  const spotGram=document.querySelector('#sGramSpot');if(spotGram)spotGram.value=perGram.toFixed(4);
+  document.getElementById('sBuy').textContent=fmt(melt*(1-under/100));
+  document.getElementById('sSell').textContent=fmt(melt*(1+over/100));
+  document.getElementById('sOztEquivalent').textContent=oz.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
+  document.getElementById('sGramEquivalent').textContent=grams.toLocaleString(undefined,{maximumFractionDigits:4})+' g';
+  document.getElementById('sPerGram').textContent=fmt(perGram);
+  document.getElementById('sGramSpot').value=perGram.toFixed(4);
+ }
+}
+function usCoinCalc(){
+ const finePerCoin=Math.max(0,Number(document.getElementById('usCoinType')?.value||0));
+ const qty=Math.max(0,Number(document.getElementById('usCoinQty')?.value||0));
+ const spotv=Math.max(0,Number(document.getElementById('usCoinSpot')?.value||prices.XAG));
+ const under=Math.min(100,Math.max(0,Number(document.getElementById('usCoinUnder')?.value||0)));
+ const over=Number(document.getElementById('usCoinOver')?.value||0);
+ const ozt=finePerCoin*qty;
+ const melt=ozt*spotv;
+ const meltEl=document.getElementById('usMelt');
+ if(meltEl){
+  document.getElementById('usOzt').textContent=ozt.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
+  meltEl.textContent=fmt(melt);
+  document.getElementById('usBuy').textContent=fmt(melt*(1-under/100));
+  document.getElementById('usSell').textContent=fmt(melt*(1+over/100));
+ }
+}
+function fCoinCalc(){
+ const typeSel=document.getElementById('fCoinType')?.value||'0.80';
+ let purity;
+ if(typeSel==='custom'){
+  purity=Math.min(100,Math.max(0,Number(document.getElementById('fPurityCustom')?.value||100)))/100;
+  const w=document.getElementById('fPurityWrap'); if(w) w.style.display='';
+ }else{
+  purity=Number(typeSel)/100;
+  const w=document.getElementById('fPurityWrap'); if(w) w.style.display='none';
+ }
+ const rawWeight=Math.max(0,Number(document.getElementById('fWeight')?.value||0));
+ const qty=Math.max(0,Number(document.getElementById('fQty')?.value||0));
+ const spotv=Math.max(0,Number(document.getElementById('fSpot')?.value||prices.XAG));
+ const under=Math.min(100,Math.max(0,Number(document.getElementById('fUnder')?.value||0)));
+ const over=Number(document.getElementById('fOver')?.value||0);
+ const totalWeight=rawWeight*qty;
+ const fineOzt=totalWeight*purity;
+ const melt=fineOzt*spotv;
+ const meltEl=document.getElementById('fMelt');
+ if(meltEl){
+  document.getElementById('fOzt').textContent=fineOzt.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
+  meltEl.textContent=fmt(melt);
+  document.getElementById('fBuy').textContent=fmt(melt*(1-under/100));
+  document.getElementById('fSell').textContent=fmt(melt*(1+over/100));
  }
 }
 
