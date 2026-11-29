@@ -264,8 +264,8 @@ function renderSilver(){
  <div class="subnav"><button class="active">OVERVIEW</button><button onclick="scrollToModule('silverConstitutional')">CONSTITUTIONAL</button><button onclick="scrollToModule('silverBullion')">BULLION</button><button onclick="scrollToModule('silverRolls')">ROLLS</button><button onclick="go('markets')">HISTORICAL CHARTS</button></div>
  <div class="page">
   <div class="grid three">
-   <section class="card"><div class="card-head">SILVER SPOT ${feedBadge('XAG')}</div><div class="card-body"><div class="price-big silver-price">${fmt(ag)}</div><div class="${agCh>=0?'up':'down'}">${feedChangeText('XAG')}</div>${sessionMoveSVG('XAG')}<div class="statbar"><div><small>PER GRAM</small><strong>${fmt(ag/31.1034768)}</strong></div><div><small>5% UNDER</small><strong>${fmt(ag*.95)}</strong></div><div><small>SPOT</small><strong>${fmt(ag)}</strong></div><div><small>5% OVER</small><strong>${fmt(ag*1.05)}</strong></div></div></div></section>
-   <section class="card" id="silverConstitutional"><div class="card-head">CONSTITUTIONAL SILVER</div><div class="card-body"><table><thead><tr><th>TYPE</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th><th>5% UNDER</th></tr></thead><tbody>${coins.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(5)}</td><td>${(c[1]*31.1034768).toFixed(3)} g</td><td>${fmt(c[1]*ag)}</td><td>${fmt(c[1]*ag*.95)}</td></tr>`).join('')}</tbody></table><button class="module-open" onclick="scrollToModule(\'constitutionalCalc\')">CALCULATE A QUANTITY ↓</button></div></section>
+   <section class="card"><div class="card-head">SILVER SPOT ${feedBadge('XAG')}</div><div class="card-body"><div class="price-big silver-price">${fmt(ag)}</div><div class="${agCh>=0?'up':'down'}">${feedChangeText('XAG')}</div>${sessionMoveSVG('XAG')}<div class="statbar"><div><small>PER GRAM</small><strong>${fmt(ag/31.1034768)}</strong></div><div><small>10% UNDER</small><strong>${fmt(ag*.90)}</strong></div><div><small>SPOT</small><strong>${fmt(ag)}</strong></div><div><small>10% OVER</small><strong>${fmt(ag*1.10)}</strong></div></div></div></section>
+   <section class="card" id="silverConstitutional"><div class="card-head">CONSTITUTIONAL SILVER</div><div class="card-body"><table><thead><tr><th>TYPE</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th><th>10% UNDER</th></tr></thead><tbody>${coins.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(5)}</td><td>${(c[1]*31.1034768).toFixed(3)} g</td><td>${fmt(c[1]*ag)}</td><td>${fmt(c[1]*ag*.90)}</td></tr>`).join('')}</tbody></table><button class="module-open" onclick="scrollToModule(\'constitutionalCalc\')">CALCULATE A QUANTITY ↓</button></div></section>
    <section class="card"><div class="card-head">QUICK SILVER DEAL</div><div class="card-body">
     <div class="form-row">
       <div class="field"><label>SILVER WEIGHT</label><input id="sWeight" type="number" min="0" step="any" value="10" oninput="silverCalc()"></div>
@@ -285,7 +285,7 @@ function renderSilver(){
   </div>
   <section class="card" id="constitutionalCalc" style="margin-top:12px"><div class="card-head">CONSTITUTIONAL SILVER QUANTITY CALCULATOR</div><div class="card-body">
    <div class="form-row"><div class="field"><label>COIN TYPE</label><select id="csType" onchange="constitutionalCalc()"><option value=".07234">90% Dime</option><option value=".18084">90% Quarter</option><option value=".36169">90% Half Dollar</option><option value=".77344">Silver Dollar</option></select></div><div class="field"><label>QUANTITY</label><input id="csQty" type="number" min="0" step="1" value="10" oninput="constitutionalCalc()"></div></div>
-   <div class="constitutional-results"><div><small>FINE SILVER OZT</small><strong id="csOzt">—</strong></div><div><small>FINE SILVER GRAMS</small><strong id="csGrams">—</strong></div><div><small>MELT VALUE</small><strong id="csMelt">—</strong></div><div><small>5% UNDER / OVER</small><strong id="csRange">—</strong></div></div>
+   <div class="constitutional-results"><div><small>FINE SILVER OZT</small><strong id="csOzt">—</strong></div><div><small>FINE SILVER GRAMS</small><strong id="csGrams">—</strong></div><div><small>MELT VALUE</small><strong id="csMelt">—</strong></div><div><small>10% UNDER / OVER</small><strong id="csRange">—</strong></div></div>
    <p class="local-note">Fine-silver content uses the same BDP constitutional-silver weights shown above.</p>
   </div></section>
   <div class="grid three" style="margin-top:12px">
@@ -305,7 +305,7 @@ function constitutionalCalc(){
   el.textContent=ozt.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
   document.querySelector('#csGrams').textContent=grams.toLocaleString(undefined,{maximumFractionDigits:4})+' g';
   document.querySelector('#csMelt').textContent=fmt(melt);
-  document.querySelector('#csRange').textContent=`${fmt(melt*.95)} / ${fmt(melt*1.05)}`;
+  document.querySelector('#csRange').textContent=`${fmt(melt*.90)} / ${fmt(melt*1.10)}`;
  }
 }
 function silverCalc(){

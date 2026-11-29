@@ -294,7 +294,7 @@ function renderSilver(){
   <div class="grid one">
    <section class="card intel-card" id="silverConstitutional"><div class="card-head">CONSTITUTIONAL SILVER</div><div class="card-body">
     <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
-    <div class="trend-overlay"><table><thead><tr><th>TYPE</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th><th>5% UNDER</th></tr></thead><tbody>${coins.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(5)}</td><td>${(c[1]*31.1034768).toFixed(3)} g</td><td>${fmt(c[1]*ag)}</td><td>${fmt(c[1]*ag*.95)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="trend-overlay"><table><thead><tr><th>TYPE</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th><th>10% UNDER</th></tr></thead><tbody>${coins.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toFixed(5)}</td><td>${(c[1]*31.1034768).toFixed(3)} g</td><td>${fmt(c[1]*ag)}</td><td>${fmt(c[1]*ag*.90)}</td></tr>`).join('')}</tbody></table></div>
    </div></section>
   </div>
   <div class="grid one" style="margin-top:12px">
@@ -336,7 +336,7 @@ function constitutionalCalc(){
   el.textContent=ozt.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
   document.querySelector('#csGrams').textContent=grams.toLocaleString(undefined,{maximumFractionDigits:4})+' g';
   document.querySelector('#csMelt').textContent=fmt(melt);
-  document.querySelector('#csRange').textContent=`${fmt(melt*.95)} / ${fmt(melt*1.05)}`;
+  document.querySelector('#csRange').textContent=`${fmt(melt*.90)} / ${fmt(melt*1.10)}`;
  }
 }
 function silverCalc(){
