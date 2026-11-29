@@ -303,7 +303,29 @@ function renderSilver(){
     <div class="trend-overlay"><table><thead><tr><th>ROLL</th><th>COINS</th><th>FINE OZT</th><th>FINE GRAMS</th><th>MELT</th></tr></thead><tbody>${rolls.map(r=>{const ozt=r[1]*r[2];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${ozt.toFixed(4)}</td><td>${(ozt*31.1034768).toFixed(2)} g</td><td>${fmt(ozt*ag)}</td></tr>`}).join('')}</tbody></table></div>
    </div></section>
   </div>
+  <div class="grid one" style="margin-top:12px">
+   <section class="card intel-card" id="silverDealCalc"><div class="card-head">QUICK SILVER DEAL CALCULATOR</div><div class="card-body">
+    <img class="card-bg" src="/img/newlook/card-silver.png" alt="">
+    <div class="trend-overlay">
+    <div class="form-row">
+     <div class="field"><label>SILVER WEIGHT</label><input id="sWeight" type="number" min="0" step="any" value="10" oninput="silverCalc()"></div>
+     <div class="field"><label>WEIGHT UNIT</label><select id="sUnit" onchange="silverCalc()"><option value="ozt">Troy Ounces</option><option value="g">Grams</option></select></div>
+    </div>
+    <div class="form-row"><div class="field"><label>SILVER SPOT / TROY OZ</label><input id="sSpot" type="number" value="${ag.toFixed(2)}" oninput="silverCalc()"></div><div class="field"><label>SPOT / GRAM</label><input id="sGramSpot" type="text" value="${(ag/31.1034768).toFixed(4)}" readonly></div></div>
+    <div class="form-row"><div class="field"><label>PURITY / COIN TYPE</label><select id="sPurity" onchange="silverCalc()"><option value="100">100% — Fine silver (.999)</option><option value="90">90% — Constitutional (pre-1965)</option><option value="80">80% — Canadian silver</option><option value="40">40% — Kennedy half (1965-70)</option><option value="35">35% — War nickel (1942-45)</option><option value="custom">Custom — enter below</option></select></div><div class="field" id="sPurityWrap" style="display:none"><label>PURITY %</label><input id="sPurityCustom" type="number" min="0" max="100" step=".01" value="90" oninput="silverCalc()"></div></div>
+    <div class="form-row"><div class="field"><label>BUY % UNDER</label><input id="sUnder" type="number" value="10" oninput="silverCalc()"></div><div class="field"><label>SELL % OVER</label><input id="sOver" type="number" value="10" oninput="silverCalc()"></div></div>
+    <div class="silver-weight-conversion">
+     <div><small>TROY OUNCES</small><strong id="sOztEquivalent">—</strong></div>
+     <div><small>GRAMS</small><strong id="sGramEquivalent">—</strong></div>
+     <div><small>PRICE / GRAM</small><strong id="sPerGram">—</strong></div>
+    </div>
+    <div class="calc-result"><div><small>MELT</small><strong id="sMelt">—</strong></div><div><small>BUY TARGET</small><strong id="sBuy" class="up">—</strong></div><div><small>SELL TARGET</small><strong id="sSell" style="color:var(--gold2)">—</strong></div></div>
+    <button class="gold-btn" onclick="silverCalc()">CALCULATE SILVER DEAL</button>
+    </div>
+   </div></section>
+  </div>
  </div>`;
+ silverCalc();
 }
 function constitutionalCalc(){
  const perCoin=Math.max(0,Number(document.querySelector('#csType')?.value||0));
@@ -323,11 +345,19 @@ function silverCalc(){
  const spotv=Math.max(0,Number(document.querySelector('#sSpot')?.value||prices.XAG));
  const under=Math.min(100,Math.max(0,Number(document.querySelector('#sUnder')?.value||0)));
  const over=Number(document.querySelector('#sOver')?.value||0);
+ const puritySel=document.querySelector('#sPurity')?.value||'100';
+ let purity;
+ if(puritySel==='custom'){
+  purity=Math.min(100,Math.max(0,Number(document.querySelector('#sPurityCustom')?.value||100)))/100;
+  document.querySelector('#sPurityWrap').style.display='';
+ }else{
+  purity=Number(puritySel)/100;
+  document.querySelector('#sPurityWrap').style.display='none';
+ }
  const grams=unit==='g'?rawWeight:rawWeight*31.1034768;
  const oz=unit==='g'?rawWeight/31.1034768:rawWeight;
  const perGram=spotv/31.1034768;
- const melt=oz*spotv;
-
+ const melt=oz*spotv*purity;
  const meltEl=document.querySelector('#sMelt');
  if(meltEl){
   meltEl.textContent=fmt(melt);
@@ -335,7 +365,7 @@ function silverCalc(){
   const sellEl=document.querySelector('#sSell');if(sellEl)sellEl.textContent=fmt(melt*(1+over/100));
   const oztEl=document.querySelector('#sOztEquivalent');if(oztEl)oztEl.textContent=oz.toLocaleString(undefined,{maximumFractionDigits:6})+' ozt';
   const gramEl=document.querySelector('#sGramEquivalent');if(gramEl)gramEl.textContent=grams.toLocaleString(undefined,{maximumFractionDigits:4})+' g';
-  const perGramEl=document.querySelector('#sPerGram');if(perGramEl)perGramEl.textContent=fmt(perGram);
+  const perGramEl=document.querySelector('#sPerGram');if(perGramEl)perGramEl.textContent=fmt(perGram*purity);
   const spotGram=document.querySelector('#sGramSpot');if(spotGram)spotGram.value=perGram.toFixed(4);
  }
 }
