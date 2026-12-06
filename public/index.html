@@ -56,6 +56,7 @@ a{color:inherit}
 .navlinks a:hover{color:var(--gold2)}
 .navcta{border:1px solid rgba(214,166,58,.55)!important;color:var(--gold2)!important;border-radius:999px;padding:10px 16px}
 .menu{display:none;background:none;border:0;color:white;font-size:24px}
+.probadge{display:inline-block;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;color:#181106;background:var(--gold2);border-radius:999px;padding:2px 7px;margin-left:6px}
 .shell{width:min(1240px,calc(100% - 36px));margin:auto}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:56px;align-items:center;min-height:min(900px,92vh);padding:84px 0 60px}
 .hero-full{position:relative;width:100%;margin:0 auto;border-bottom:1px solid rgba(214,166,58,.22);overflow:hidden;
@@ -182,6 +183,7 @@ footer{border-top:1px solid #202022;padding:32px 0 48px;color:#6f6d68;font-size:
        <small>USD · per troy ounce</small>
      </div>
    </div>
+   <div id="priceAsOf" style="margin-top:10px;font-size:11px;color:#6e6d6a">Loading live prices…</div>
  </div>
  <div class="hero-visual">
    <img class="hero-logo" src="/bdp-primary-logo.png" alt="BDP Bullion Dealer Pro emblem">
@@ -198,7 +200,7 @@ footer{border-top:1px solid #202022;padding:32px 0 48px;color:#6f6d68;font-size:
  <div class="intent-grid">
    <a class="intent" href="/app#gold" style="background-image:url('/img/newlook/card-gold.png')"><span class="num">01</span><h3>Gold</h3><p>Spot, weights, karats, melt values and dealer pricing.</p><span class="go">↗</span></a>
    <a class="intent" href="/app#silver" style="background-image:url('/img/newlook/card-silver.png')"><span class="num">02</span><h3>Silver</h3><p>Constitutional silver, rolls, melt and premium calculations.</p><span class="go">↗</span></a>
-   <a class="intent" href="/app#goldbacks" style="background-image:url('/img/newlook/card-goldbacks.png')"><span class="num">03</span><h3>Goldbacks</h3><p>Values, denominations and useful dealer reference tools.</p><span class="go">↗</span></a>
+   <a class="intent" href="/app#goldbacks" style="background-image:url('/img/newlook/card-goldbacks.png')"><span class="num">03</span><h3>Goldbacks <span class="probadge">PRO</span></h3><p>Values, denominations and useful dealer reference tools.</p><span class="go">↗</span></a>
    <a class="intent" href="/app#gold" style="background-image:url('/img/newlook/card-coins.png')"><span class="num">04</span><h3>What's it worth?</h3><p>Turn weight, purity and spot into a fast working value.</p><span class="go">↗</span></a>
    <a class="intent" href="/app#dealer" style="background-image:url('/img/newlook/card-dealer.png')"><span class="num">05</span><h3>Dealer Tools</h3><p>Buy/sell targets, margins, premiums and decision support.</p><span class="go">↗</span></a>
    <a class="intent" href="/app#markets" style="background-image:url('/img/newlook/card-market.png')"><span class="num">06</span><h3>Market Data</h3><p>Metals pricing, ratios and the information behind the move.</p><span class="go">↗</span></a>
@@ -216,10 +218,10 @@ footer{border-top:1px solid #202022;padding:32px 0 48px;color:#6f6d68;font-size:
        <p>Fast paths into the calculations you use most.</p>
        <div class="tool-grid">
          <a class="tool" href="/app"><strong>Deal Calculator</strong><span>Buy / sell targets & margins</span></a>
-         <a class="tool" href="/app"><strong>Coin Melt Values</strong><span>Per coin and per roll</span></a>
-         <a class="tool" href="/app"><strong>Karat Gold</strong><span>Gram & purity calculations</span></a>
-         <a class="tool" href="/app"><strong>Inventory</strong><span>Cost basis & market value</span></a>
-         <a class="tool" href="/app"><strong>Key Dates</strong><span>Fast numismatic reference</span></a>
+         <a class="tool" href="/app"><strong>Coin Melt Values <span class="probadge">PRO</span></strong><span>Per coin and per roll</span></a>
+         <a class="tool" href="/app"><strong>Karat Gold <span class="probadge">PRO</span></strong><span>Gram & purity calculations</span></a>
+         <a class="tool" href="/app"><strong>Inventory <span class="probadge">PRO</span></strong><span>Cost basis & market value</span></a>
+         <a class="tool" href="/app"><strong>Key Dates <span class="probadge">PRO</span></strong><span>Fast numismatic reference</span></a>
          <a class="tool" href="/app"><strong>Dealer Premiums</strong><span>Compare market offers</span></a>
        </div>
      </div>
@@ -230,6 +232,8 @@ footer{border-top:1px solid #202022;padding:32px 0 48px;color:#6f6d68;font-size:
        <div class="market-row"><span class="metal-icon">Ag</span><div><strong>Silver</strong><small>XAG · TROY OUNCE</small></div><div class="market-price" id="silverMini">—</div></div>
        <div class="market-row"><span class="metal-icon">G:S</span><div><strong>Gold / Silver</strong><small>LIVE RATIO</small></div><div class="market-price" id="ratioMini">—</div></div>
        <div class="market-row"><span class="metal-icon">Cu</span><div><strong>Copper</strong><small>MARKET REFERENCE</small></div><div class="market-price" id="copperMini">—</div></div>
+       <div class="market-row"><span class="metal-icon">Pt</span><div><strong>Platinum</strong><small>XPT · TROY OUNCE</small></div><div class="market-price" id="platMini">—</div></div>
+       <div class="market-row"><span class="metal-icon">Pd</span><div><strong>Palladium</strong><small>XPD · TROY OUNCE</small></div><div class="market-price" id="pallMini">—</div></div>
      </div>
    </div>
    <div class="trust">
@@ -283,20 +287,48 @@ async function metal(sym){
  if(!r.ok)throw new Error(sym+' unavailable');
  return r.json();
 }
+const PRICE_CACHE='bdp-prices-v1';
+function readCachedPrices(){try{const c=JSON.parse(localStorage.getItem(PRICE_CACHE)||'null');return c&&c.ts?c:null}catch(e){return null}}
+function saveCachedPrices(p){try{localStorage.setItem(PRICE_CACHE,JSON.stringify({ts:Date.now(),...p}))}catch(e){}}
+function paintPrices(p,note){
+ if(p.gold!=null){goldPrice.textContent=money(p.gold);goldMini.textContent=money(p.gold);tickerGold.textContent=money(p.gold)}
+ if(p.silver!=null){silverPrice.textContent=money(p.silver);silverMini.textContent=money(p.silver);tickerSilver.textContent=money(p.silver)}
+ if(p.copper!=null){copperMini.textContent=money(p.copper,4);tickerCopper.textContent=money(p.copper,4)}
+ if(p.plat!=null){platMini.textContent=money(p.plat)}
+ if(p.pall!=null){pallMini.textContent=money(p.pall)}
+ if(p.gold!=null&&p.silver!=null){const r=p.gold/p.silver;ratioMini.textContent=r.toFixed(2);tickerRatio.textContent=r.toFixed(2)}
+ const asOf=document.getElementById('priceAsOf');if(asOf&&note)asOf.textContent=note;
+}
+function loadCachedPrices(){
+ const c=readCachedPrices();if(!c)return;
+ paintPrices(c,'Last prices from '+new Date(c.ts).toLocaleString()+' — updating live…');
+ if(goldChange.textContent==='loading…')goldChange.textContent='cached';
+ if(silverChange.textContent==='loading…')silverChange.textContent='cached';
+}
 async function loadMarkets(){
+ loadCachedPrices();
  try{
-   const [g,s,c]=await Promise.allSettled([metal('XAU'),metal('XAG'),metal('XCU')]);
+   const [g,s,c,pt,pd]=await Promise.allSettled([metal('XAU'),metal('XAG'),metal('XCU'),metal('XPT'),metal('XPD')]);
    if(g.status==='fulfilled'){
      const p=Number(g.value.price); goldPrice.textContent=money(p); goldMini.textContent=money(p); tickerGold.textContent=money(p); changeText(g.value,goldChange);
-   } else {goldChange.textContent='temporarily unavailable'}
+   } else if(!readCachedPrices()){goldChange.textContent='temporarily unavailable'}
    if(s.status==='fulfilled'){
      const p=Number(s.value.price); silverPrice.textContent=money(p); silverMini.textContent=money(p); tickerSilver.textContent=money(p); changeText(s.value,silverChange);
-   } else {silverChange.textContent='temporarily unavailable'}
+   } else if(!readCachedPrices()){silverChange.textContent='temporarily unavailable'}
    if(g.status==='fulfilled'&&s.status==='fulfilled'){
      const ratio=Number(g.value.price)/Number(s.value.price); ratioMini.textContent=ratio.toFixed(2); tickerRatio.textContent=ratio.toFixed(2);
    }
-   if(c.status==='fulfilled'){
-     const p=Number(c.value.price); copperMini.textContent=money(p,4); tickerCopper.textContent=money(p,4);
+   const fresh={};
+   if(g.status==='fulfilled')fresh.gold=Number(g.value.price);
+   if(s.status==='fulfilled')fresh.silver=Number(s.value.price);
+   if(c.status==='fulfilled')fresh.copper=Number(c.value.price);
+   if(pt.status==='fulfilled')fresh.plat=Number(pt.value.price);
+   if(pd.status==='fulfilled')fresh.pall=Number(pd.value.price);
+   if(Object.keys(fresh).length){
+     const stale=[g,s,c,pt,pd].some(r=>r.status==='fulfilled'&&r.value.stale);
+     const asOf=[g,s,c,pt,pd].map(r=>r.status==='fulfilled'?r.value.asOf:null).find(Boolean);
+     saveCachedPrices(fresh);
+     paintPrices(fresh,stale&&asOf?('Prices as of '+new Date(asOf).toLocaleString()+' — live update pending…'):('Live · updated '+new Date().toLocaleTimeString()));
    }
  }catch(e){console.warn('Market data load:',e)}
 }

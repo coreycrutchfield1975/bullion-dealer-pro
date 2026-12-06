@@ -31,7 +31,7 @@
 body{
   background:var(--bg);color:var(--text);font-family:var(--font);
   min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  justify-content:flex-start;padding:40px 24px 80px;
+  justify-content:flex-start;padding:0 24px 80px;
   background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(240,180,41,.08) 0%,transparent 60%);
 }
 
@@ -83,6 +83,12 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,.08)}
 .ps-link:hover{border-color:rgba(240,180,41,.5);background:rgba(240,180,41,.06)}
 
 /* Footer */
+.bdp-nav{position:sticky;top:0;z-index:50;width:100%;max-width:1100px;display:flex;align-items:center;gap:22px;padding:14px 4px;background:var(--bg);border-bottom:1px solid var(--border);margin-bottom:24px}
+.bdp-nav .bdp-brand{font-family:var(--display);font-size:13px;letter-spacing:3px;color:var(--gold);text-decoration:none;margin-right:auto;white-space:nowrap}
+.bdp-nav a.nl{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.bdp-nav a.nl:hover{color:var(--gold)}
+.bdp-nav a.cta{border:1px solid var(--gold);color:var(--gold)!important;border-radius:999px;padding:8px 14px}
+@media(max-width:700px){.bdp-nav{flex-wrap:wrap;gap:12px}}
 .site-footer{
   width:100%;max-width:440px;border-top:1px solid var(--border);
   padding:18px 0 0;margin-top:28px;text-align:center;
@@ -93,6 +99,16 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,.08)}
 <link rel="stylesheet" href="/bdp-auth-v3.css">
 </head>
 <body>
+
+  <nav class="bdp-nav">
+    <a class="bdp-brand" href="/">◆ BULLION DEALER PRO</a>
+    <a class="nl" href="/">HOME</a>
+    <a class="nl" href="/app">TOOLS</a>
+    <a class="nl" href="/#explore">EXPLORE</a>
+    <a class="nl" href="/pricing">PRICING</a>
+    <a class="nl" href="/login">LOG IN</a>
+    <a class="nl cta" href="/register">GET STARTED</a>
+  </nav>
 
   <section class="page-hero">
     <img class="page-hero-logo" src="/bdp-primary-logo.png" alt="BDP Bullion Dealer Pro emblem">
@@ -126,7 +142,8 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,.08)}
       <div class="perk"><span class="check">&#10003;</span> Deal Calculator</div>
       <div class="perk"><span class="check">&#10003;</span> Silver Melt Calc</div>
       <div class="perk"><span class="check">&#10003;</span> Pennies Melt Calc</div>
-      <div class="perk-header" style="margin-top:8px">&#128274; PRO — $19/MO</div>
+      <div class="perk"><span class="check">&#10003;</span> Platinum &amp; Palladium</div>
+      <div class="perk-header" style="margin-top:8px">&#128274; PRO — $4.99/MO &middot; $49/YR</div>
       <div class="perk pro"><span class="lock">&#128274;</span> Gold Karats</div>
       <div class="perk pro"><span class="lock">&#128274;</span> Goldbacks</div>
       <div class="perk pro"><span class="lock">&#128274;</span> Inventory Tracker</div>
