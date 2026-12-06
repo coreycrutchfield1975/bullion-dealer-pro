@@ -11,11 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/account.css">
   <style>
-    body{padding:56px 22px 80px!important;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+    body{padding:0 22px 80px!important;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:100vh}
     .pricing-shell{width:100%;max-width:800px}.brand{margin-bottom:18px}h1{font-size:clamp(38px,6vw,64px)!important;line-height:.95;margin:0}.pricing-sub{color:var(--muted);font-size:16px;line-height:1.6;margin:18px 0 38px}
+    .bdp-nav{position:sticky;top:0;z-index:50;width:100%;max-width:800px;display:flex;align-items:center;gap:22px;padding:14px 0;background:var(--bg,#0b0b12);border-bottom:1px solid rgba(240,180,41,.18);margin-bottom:24px}
+    .bdp-nav .bdp-brand{font-size:13px;letter-spacing:3px;color:var(--gold);text-decoration:none;margin-right:auto;white-space:nowrap;font-weight:700}
+    .bdp-nav a.nl{font-size:11px;letter-spacing:2px;color:#9da2a5;text-decoration:none;white-space:nowrap}
+    .bdp-nav a.nl:hover{color:var(--gold)}
+    .bdp-nav a.cta{border:1px solid var(--gold);color:var(--gold)!important;border-radius:999px;padding:8px 14px}
+    @media(max-width:700px){.bdp-nav{flex-wrap:wrap;gap:12px}}
+    .free-tier .features{margin:0}
     .free-tier{padding:24px 28px!important;display:flex;align-items:center;justify-content:space-between;gap:22px;text-align:left;margin-bottom:42px}.tier-kicker,.plan-name{color:#b59043;font-size:10px;letter-spacing:2px;font-weight:700}.free-tier h2{font-size:25px!important;margin:4px 0 10px;text-align:left}.feature-line{display:flex;flex-wrap:wrap;gap:8px 18px;color:#9da2a5;font-size:13px}.feature-line span:before{content:'✓';color:var(--gold);margin-right:6px}.free-btn{display:inline-block;white-space:nowrap;text-decoration:none;padding:12px 20px}
     .plans-label{margin-bottom:20px}.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.plan{padding:36px 30px!important;position:relative}.plan.featured{border-color:rgba(219,164,42,.75)!important}.badge{position:absolute;right:20px;top:0;padding:5px 13px;color:#161006;font-size:9px;font-weight:800;letter-spacing:1px}.plan-price{font-size:62px;line-height:1;margin:14px 0 4px}.plan-per{color:var(--muted);font-size:13px;margin-bottom:26px}.plan-btn{width:100%;padding:15px;cursor:pointer}.features{text-align:left;margin:26px 0 0;padding:0;list-style:none;color:#9aa0a4;line-height:2;font-size:14px}.features li:before{content:'✓';color:#68bd80;margin-right:8px}.trial-note{margin-top:18px}.site-footer{margin-top:42px;padding-top:22px}.back{color:var(--gold);text-decoration:none}.footer-note{margin-top:16px;color:#555d62;font-size:10px}
-    #test-banner,#test-card{display:none;width:100%;margin:0 auto 18px;padding:10px;border:1px solid #bb6b20;background:#261407;color:#ffb464}
+    #test-banner{display:none;width:100%;margin:0 auto 18px;padding:10px;border:1px solid #bb6b20;background:#261407;color:#ffb464}
     @media(max-width:650px){body{padding-top:35px!important}.plans{grid-template-columns:1fr}.free-tier{align-items:flex-start;flex-direction:column}.plan{padding:32px 24px!important}}
   </style>
 <link rel="stylesheet" href="/bdp-auth-v3.css">
@@ -29,23 +36,30 @@
     </div>
   </section>
   <main class="pricing-shell">
-    <a class="brand" href="/">◆ BULLION DEALER PRO</a>
+    <nav class="bdp-nav">
+      <a class="bdp-brand" href="/">◆ BULLION DEALER PRO</a>
+      <a class="nl" href="/">HOME</a>
+      <a class="nl" href="/app">TOOLS</a>
+      <a class="nl" href="/#explore">EXPLORE</a>
+      <a class="nl" href="/pricing">PRICING</a>
+      <a class="nl" href="/login">LOG IN</a>
+      <a class="nl cta" href="/register">GET STARTED</a>
+    </nav>
     <div id="test-banner">TEST MODE ACTIVE — no real charges</div>
-    <div id="test-card">Use test card 4242 4242 4242 4242, any future expiry and any three-digit CVC.</div>
     <section class="free-tier">
-      <div><div class="tier-kicker">ALWAYS FREE</div><h2>FREE TIER</h2><div class="feature-line"><span>Live spot prices</span><span>Deal calculator</span><span>Silver melt</span><span>Pennies melt</span><span>Platinum and palladium</span></div></div>
+      <div><div class="tier-kicker">ALWAYS FREE</div><h2>FREE TIER</h2><ul class="features"><li>Live spot prices</li><li>Deal calculator</li><li>Silver melt</li><li>Pennies melt</li><li>Platinum and palladium</li></ul></div>
       <a class="free-btn" href="/register">GET STARTED FREE</a>
     </section>
     <div class="plans-label">UNLOCK THE COMPLETE TOOLKIT</div>
     <section class="plans">
       <article class="plan">
-        <div class="plan-name">MONTHLY</div><div class="plan-price">$4.99</div><div class="plan-per">per month</div>
+        <div class="plan-name">MONTHLY · PRO</div><div class="plan-price">$4.99</div><div class="plan-per">per month</div>
         <button class="plan-btn" type="button" onclick="checkout('monthly')">UPGRADE TO PRO</button>
         <ul class="features"><li>Everything in Free</li><li>Gold karat calculator</li><li>Goldback pricing tools</li><li>Inventory tracker</li><li>Coin values and key dates</li><li>Mint error and grading references</li><li>Currency exchange tools</li><li>Cancel anytime</li></ul>
         <div class="trial-note">Includes a <strong>14-day Pro trial</strong></div>
       </article>
       <article class="plan featured">
-        <div class="badge">BEST VALUE</div><div class="plan-name">ANNUAL</div><div class="plan-price">$49</div><div class="plan-per">per year · save $10.88</div>
+        <div class="badge">BEST VALUE</div><div class="plan-name">ANNUAL · PRO</div><div class="plan-price">$49</div><div class="plan-per">per year · save $10.88</div>
         <button class="plan-btn" type="button" onclick="checkout('annual')">UPGRADE TO PRO</button>
         <ul class="features"><li>Everything in Monthly</li><li>Two months effectively free</li><li>Priority support</li></ul>
         <div class="trial-note">Includes a <strong>14-day Pro trial</strong></div>
@@ -54,7 +68,7 @@
     <footer class="site-footer"><a class="back" href="/">← Back to home</a><div style="margin-top:14px"><a href="/privacy" style="color:var(--gold);text-decoration:none;margin-right:16px">Privacy</a><a href="/terms" style="color:var(--gold);text-decoration:none;margin-right:16px">Terms</a><a href="/refund" style="color:var(--gold);text-decoration:none">Refund</a></div><div class="footer-note">© 2026 BullionDealerPro.com · All rights reserved.</div></footer>
   </main>
   <script>
-    fetch('/api/me').then(r=>r.ok?r.json():null).then(u=>{if(u&&u.testMode){document.getElementById('test-banner').style.display='block';document.getElementById('test-card').style.display='block'}}).catch(()=>{});
+    fetch('/api/me').then(r=>r.ok?r.json():null).then(u=>{if(u&&u.testMode){document.getElementById('test-banner').style.display='block';}}).catch(()=>{});
     async function checkout(plan){const r=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan})});const d=await r.json();if(d.url)window.location.href=d.url;else if(r.status===401)window.location.href='/login';else alert(d.error||'Error starting checkout.')}
   </script>
 </body>

@@ -476,14 +476,9 @@ const METALS_TTL = 5 * 60 * 1000;
 // Symbol map: our codes -> Yahoo Finance futures tickers
 const YAHOO_MAP = { XAU:'GC=F', XAG:'SI=F', XCU:'HG=F', XPT:'PL=F', XPD:'PA=F', ZN:'ZN=F' };
 
-app.get('/api/metals/:sym', async (req, res) => {
-  const sym = req.params.sym.toUpperCase();
-  const cached = metalsCache[sym];
-  if (cached && Date.now() - cached.ts < METALS_TTL) return res.json(cached.data);
-
-  const yticker = YAHOO_MAP[sym];
-  if (!yticker) return res.status(404).json({ error: 'Unknown symbol' });
-
+// Fetch fresh Yahoo data for a symbol and store it in the cache.
+// Throws on failure; callers decide what to serve instead.
+async function refreshMetal(sym, yticker) {
   const YAHOO_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
     'Accept': 'application/json, text/plain, */*',
@@ -498,22 +493,42 @@ app.get('/api/metals/:sym', async (req, res) => {
     if (!r.ok) throw new Error(`Yahoo ${host} ${r.status}`);
     return r.json();
   };
+  let yd;
+  try { yd = await tryFetch('query1.finance.yahoo.com'); }
+  catch(e1) {
+    console.log(`[metals] query1 failed (${e1.message}), trying query2...`);
+    yd = await tryFetch('query2.finance.yahoo.com');
+  }
+  const meta = yd?.chart?.result?.[0]?.meta;
+  if (!meta) throw new Error('No meta in response');
+  const price = meta.regularMarketPrice || 0;
+  const prev  = meta.chartPreviousClose || meta.previousClose || price;
+  const ch    = +(price - prev).toFixed(4);
+  const data  = { price, prev_close_price: prev, ch, symbol: sym };
+  metalsCache[sym] = { data, ts: Date.now() };
+  console.log(`[metals] ${sym} = $${price}`);
+  return data;
+}
+
+app.get('/api/metals/:sym', async (req, res) => {
+  const sym = req.params.sym.toUpperCase();
+  const yticker = YAHOO_MAP[sym];
+  if (!yticker) return res.status(404).json({ error: 'Unknown symbol' });
+
+  const cached = metalsCache[sym];
+  const fresh = cached && Date.now() - cached.ts < METALS_TTL;
+  // Fresh cache: serve immediately, flagged fresh.
+  if (fresh) return res.json({ ...cached.data, stale: false, asOf: new Date(cached.ts).toISOString() });
+  // Stale cache: serve the last known price now and refresh in the background,
+  // so a slow Yahoo fetch never leaves the page blank.
+  if (cached) {
+    refreshMetal(sym, yticker).catch(e => console.log(`[metals] background refresh ${sym} failed:`, e.message));
+    return res.json({ ...cached.data, stale: true, asOf: new Date(cached.ts).toISOString() });
+  }
+  // No cache at all: fetch live; only 500 when there is nothing to fall back to.
   try {
-    let yd;
-    try { yd = await tryFetch('query1.finance.yahoo.com'); }
-    catch(e1) {
-      console.log(`[metals] query1 failed (${e1.message}), trying query2...`);
-      yd = await tryFetch('query2.finance.yahoo.com');
-    }
-    const meta = yd?.chart?.result?.[0]?.meta;
-    if (!meta) throw new Error('No meta in response');
-    const price = meta.regularMarketPrice || 0;
-    const prev  = meta.chartPreviousClose || meta.previousClose || price;
-    const ch    = +(price - prev).toFixed(4);
-    const data  = { price, prev_close_price: prev, ch, symbol: sym };
-    metalsCache[sym] = { data, ts: Date.now() };
-    console.log(`[metals] ${sym} = $${price}`);
-    return res.json(data);
+    const data = await refreshMetal(sym, yticker);
+    return res.json({ ...data, stale: false, asOf: new Date().toISOString() });
   } catch(e) {
     console.log(`[metals] ERROR ${sym}:`, e.message);
     return res.status(500).json({ error: 'Price data unavailable' });
