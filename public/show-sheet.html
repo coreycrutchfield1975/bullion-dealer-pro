@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Show Sheet | Bullion Dealer Pro</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/show-sheet.css">
+</head>
+<body>
+<div class="toolbar no-print">
+  <a class="back" href="/app#silver">&larr; Back to app</a>
+  <label>Buy at <input id="buyPct" type="number" min="0" max="200" step="1" value="90">%</label>
+  <label>Sell at <input id="sellPct" type="number" min="0" max="300" step="1" value="110">%</label>
+  <label class="chk"><input id="showRolls" type="checkbox" checked> Rolls</label>
+  <label class="chk"><input id="showGold" type="checkbox" checked> Gold karat</label>
+  <button id="refreshBtn" type="button">Refresh prices</button>
+  <button id="printBtn" type="button" class="primary">Print</button>
+</div>
+
+<main class="sheet">
+  <header class="sheet-head">
+    <img src="/bdp-primary-logo.png" alt="" class="logo">
+    <div>
+      <h1>Silver &amp; Gold Price Guide</h1>
+      <p id="asOf" class="asof">Loading live spot prices&hellip;</p>
+    </div>
+  </header>
+
+  <section class="spot">
+    <div class="spot-box gold"><small>GOLD SPOT</small><strong id="spotGold">&mdash;</strong></div>
+    <div class="spot-box silver"><small>SILVER SPOT</small><strong id="spotSilver">&mdash;</strong></div>
+    <div class="spot-box terms"><small>WE BUY / WE SELL</small><strong id="terms">90% / 110%</strong></div>
+  </section>
+
+  <p id="warn" class="warn" hidden></p>
+
+  <table class="prices">
+    <thead><tr><th>Item</th><th>Melt</th><th>We Buy</th><th>We Sell</th></tr></thead>
+    <tbody id="coinRows"></tbody>
+  </table>
+
+  <table class="prices" id="rollTable">
+    <thead><tr><th>Rolls</th><th>Melt</th><th>We Buy</th><th>We Sell</th></tr></thead>
+    <tbody id="rollRows"></tbody>
+  </table>
+
+  <table class="prices" id="goldTable">
+    <thead><tr><th>Gold (per gram)</th><th>Melt</th><th>We Buy</th><th>We Sell</th></tr></thead>
+    <tbody id="goldRows"></tbody>
+  </table>
+
+  <footer class="sheet-foot">Melt = fine metal weight &times; spot. Prices change with the market; quotes good at time of sale only. bulliondealerpro.com</footer>
+</main>
+<script src="/show-sheet.js"></script>
+</body>
+</html>
