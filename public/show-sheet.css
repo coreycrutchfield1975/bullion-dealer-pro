@@ -33,7 +33,7 @@ body { margin: 0; background: #e5e7eb; font-family: Arial, Helvetica, sans-serif
 .prices th:first-child { text-align: left; width: 40%; }
 .prices td { border-bottom: 1px solid #d1d5db; padding: 3px 6px; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
 .prices td.item { text-align: left; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.prices td.melt { color: #6b7280; }
+.prices td.melt { color: #1e40af; font-weight: 700; }
 .prices td.buy, .prices td.sell { font-weight: 700; }
 .prices tbody tr:nth-child(even) { background: #f3f4f6; }
 .prices tr.gold-row { background: #fdf3d0 !important; }
