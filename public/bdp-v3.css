@@ -700,3 +700,16 @@ body.drawer-open{overflow:hidden}
 .calc-tabs .seg{padding:6px 12px;border-radius:5px;font-size:10px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted)}.calc-tabs .seg.active{background:rgba(219,164,42,.18);border-color:#dba42a;color:#e2c06c}
 .cw-ref-table-wrap{overflow-x:auto}.cw-ref-table-wrap table{width:100%;border-collapse:collapse;font-size:12px}.cw-ref-table-wrap th{color:#8f8c83;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}.cw-ref-table-wrap td{padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.05)}.cw-ref-table-wrap tbody tr:hover td{background:rgba(255,255,255,.03)}
 .cw-mixed-input{width:100%;padding:7px 9px;border:1px solid rgba(255,255,255,.12);border-radius:5px;background:rgba(255,255,255,.04);color:#ddd;font-size:13px;font-family:Inter,sans-serif}
+
+/* === V3.40 MOBILE MARKET STRIP: no clipped prices on phones === */
+@media(max-width:700px){
+ .topbar{grid-template-columns:minmax(0,1fr) auto!important}
+ #menuBtn{justify-self:end}
+ .market-strip{grid-column:1/-1;width:100%;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;padding-bottom:0!important}
+ .market-strip-card{grid-column:span 2;min-width:0!important;padding:7px 8px!important}
+ .market-strip-card:nth-child(1),.market-strip-card:nth-child(2){grid-column:span 3}
+ .market-strip-card small{font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .market-strip-card strong{font-size:clamp(15px,4.4vw,19px)!important;white-space:nowrap;letter-spacing:0}
+ .market-strip-card:nth-child(1) strong,.market-strip-card:nth-child(2) strong{font-size:clamp(20px,6.2vw,26px)!important}
+ .market-strip-card span{font-size:11px!important;white-space:nowrap}
+}
