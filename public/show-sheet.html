@@ -10,13 +10,20 @@
 </head>
 <body>
 <div class="toolbar no-print">
-  <a class="back" href="/app#silver">&larr; Back to app</a>
-  <label>Buy at <input id="buyPct" type="number" min="0" max="200" step="1" value="90">%</label>
-  <label>Sell at <input id="sellPct" type="number" min="0" max="300" step="1" value="110">%</label>
-  <label class="chk"><input id="showRolls" type="checkbox" checked> Rolls</label>
-  <label class="chk"><input id="showGold" type="checkbox" checked> Gold karat</label>
-  <button id="refreshBtn" type="button">Refresh prices</button>
-  <button id="printBtn" type="button" class="primary">Print</button>
+  <div class="bar-row">
+    <a class="back" href="/app#silver">&larr; Back to app</a>
+    <button id="refreshBtn" type="button">Refresh prices</button>
+    <button id="printBtn" type="button" class="primary">Print</button>
+  </div>
+  <div class="bar-row">
+    <span class="grp"><b>Silver</b>
+      <label>Buy <input id="agBuy" type="number" min="0" max="200" step="1" value="90">%</label>
+      <label>Sell <input id="agSell" type="number" min="0" max="300" step="1" value="110">%</label></span>
+    <span class="grp"><b>Gold</b>
+      <label>Buy <input id="auBuy" type="number" min="0" max="200" step="1" value="90">%</label>
+      <label>Sell <input id="auSell" type="number" min="0" max="300" step="1" value="110">%</label></span>
+  </div>
+  <div class="bar-row" id="toggles"></div>
 </div>
 
 <main class="sheet">
@@ -29,29 +36,17 @@
   </header>
 
   <section class="spot">
-    <div class="spot-box gold"><small>GOLD SPOT</small><strong id="spotGold">&mdash;</strong></div>
-    <div class="spot-box silver"><small>SILVER SPOT</small><strong id="spotSilver">&mdash;</strong></div>
-    <div class="spot-box terms"><small>WE BUY / WE SELL</small><strong id="terms">90% / 110%</strong></div>
+    <div class="spot-box gold"><small>GOLD SPOT</small><strong id="spotGold">&mdash;</strong><span id="termsAu" class="terms"></span></div>
+    <div class="spot-box silver"><small>SILVER SPOT</small><strong id="spotSilver">&mdash;</strong><span id="termsAg" class="terms"></span></div>
+    <div class="spot-box ratio"><small>GOLD / SILVER RATIO</small><strong id="ratio">&mdash;</strong><span class="terms">oz of silver per oz of gold</span></div>
   </section>
 
   <p id="warn" class="warn" hidden></p>
 
-  <table class="prices">
-    <thead><tr><th>Item</th><th>Melt</th><th>We Buy</th><th>We Sell</th></tr></thead>
-    <tbody id="coinRows"></tbody>
-  </table>
+  <div id="mainTable"></div>
+  <div id="extraTables" class="grid2"></div>
 
-  <table class="prices" id="rollTable">
-    <thead><tr><th>Rolls</th><th>Melt</th><th>We Buy</th><th>We Sell</th></tr></thead>
-    <tbody id="rollRows"></tbody>
-  </table>
-
-  <table class="prices" id="goldTable">
-    <thead><tr><th>Gold (per gram)</th><th>Melt</th><th>We Buy</th><th>We Sell</th></tr></thead>
-    <tbody id="goldRows"></tbody>
-  </table>
-
-  <footer class="sheet-foot">Melt = fine metal weight &times; spot. Prices change with the market; quotes good at time of sale only. bulliondealerpro.com</footer>
+  <footer class="sheet-foot">Melt = fine metal weight &times; spot. Buy/Sell = melt &times; the percentages shown. Prices move with the market; quotes good at time of sale only. bulliondealerpro.com</footer>
 </main>
 <script src="/show-sheet.js"></script>
 </body>
