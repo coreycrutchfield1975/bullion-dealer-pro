@@ -291,7 +291,7 @@ function renderSilver(){
   ['40% Eisenhower Dollar Roll',20,0.31610]
  ];
  coins_data=coins; rolls_data=rolls;
- page.innerHTML=`<section class="hero" style="--hero:url('/bdp-mountain-bullion-banner-v328.png')"><h1>SILVER CENTER</h1><p>Live silver, constitutional values, rolls, bullion and dealer pricing in one compact workspace.</p></section>
+ page.innerHTML=`<section class="hero" style="--hero:url('/bdp-mountain-bullion-banner-v328.png')"><h1>SILVER CENTER</h1><p>Live silver, constitutional values, rolls, bullion and dealer pricing in one compact workspace.</p><p><a class="btn primary" href="/show-sheet" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:8px 14px;border-radius:6px;background:#d4a017;color:#111827;font-weight:700;text-decoration:none">PRINT SHOW SHEET</a></p></section>
  <div class="page">
   <div class="grid one">
    <section class="card intel-card" id="silverConstitutional"><div class="card-head">CONSTITUTIONAL SILVER</div><div class="card-body">
